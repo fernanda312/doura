@@ -1,0 +1,221 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin DOURA</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Jost,system-ui;background:#0c0a08;color:#f1e7d3;padding:26px 20px 60px;max-width:880px;margin:auto;font-weight:300}
+h1{font-family:Italiana,serif;font-weight:400;font-size:42px;letter-spacing:.2em;color:#e3c98d}
+h2{font-family:Italiana,serif;font-weight:400;font-size:30px;margin:38px 0 14px;color:#e3c98d}
+.sub{color:#cbbfa5;margin:8px 0 6px;line-height:1.7}
+.card{background:#16120e;border:1px solid rgba(198,161,91,.35);padding:20px;margin-bottom:16px}
+label{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#c6a15b;margin:16px 0 7px}
+input,textarea,select{width:100%;background:#0c0a08;border:1px solid rgba(198,161,91,.3);color:#f1e7d3;padding:14px;font-family:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#c6a15b}
+button{background:#c6a15b;border:none;color:#171208;padding:14px 26px;letter-spacing:.22em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-top:18px}
+button.fantasma{background:none;border:1px solid rgba(198,161,91,.5);color:#f1e7d3}
+button.perigo{background:none;border:1px solid #7a343a;color:#e8a7ad}
+.duplo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+img.prev{width:120px;height:90px;object-fit:cover;border:1px solid rgba(198,161,91,.4);margin-top:8px}
+.prato{display:grid;grid-template-columns:90px 1fr;gap:16px}
+.prato img{width:90px;height:90px;object-fit:cover;border-radius:50%;border:1px solid rgba(198,161,91,.4)}
+.linha{padding:14px 0;border-bottom:1px solid rgba(198,161,91,.16);line-height:1.65}
+.linha small{color:#cbbfa5}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#f1e7d3;color:#171208;padding:14px 26px;transition:.4s;opacity:0;z-index:9}
+.aviso.on{transform:translate(-50%,0);opacity:1}
+a{color:#e3c98d}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px}
+.check input{width:auto}
+</style></head><body>
+<h1>DOURA</h1>
+<p class="sub">Painel do restaurante. Edite tudo e carregue em Guardar. Imagens e vídeo sempre por ficheiro. <a href="index.html">Ver o site →</a></p>
+
+<h2>Marca e hero</h2>
+<div class="card">
+ <label>Nome</label><input id="brand">
+ <label>Frase</label><input id="tagline">
+ <label>Logo (ficheiro)</label><input type="file" accept="image/*" data-file="logo"><img class="prev" id="prev-logo">
+ <label>Texto pequeno do hero</label><input id="heroKicker">
+ <label>Título do hero</label><textarea id="heroTitle" rows="2"></textarea>
+ <label>Botão do hero</label><input id="heroBtn">
+ <label>Frase do hero</label><input id="heroFrase">
+ <label>Imagem do hero (ficheiro)</label><input type="file" accept="image/*" data-file="heroImg"><img class="prev" id="prev-heroImg">
+ <label>Vídeo do hero (ficheiro, opcional)</label><input type="file" accept="video/*" data-file="heroVideo">
+ <button class="fantasma" id="tirarVideo">Tirar vídeo do hero</button>
+</div>
+
+<h2>Secções</h2>
+<div class="card">
+ <label>A casa — texto pequeno</label><input id="introKicker">
+ <label>A casa — título</label><textarea id="introTitle" rows="2"></textarea>
+ <label>A casa — texto</label><textarea id="introText" rows="3"></textarea>
+ <label>A casa — imagem / capa do vídeo (ficheiro)</label><input type="file" accept="image/*" data-file="introImg"><img class="prev" id="prev-introImg">
+ <label>A casa — vídeo depois do hero (ficheiro, opcional)</label><input type="file" accept="video/*" data-file="introVideo">
+ <button class="fantasma" id="tirarIntroVideo">Tirar vídeo e voltar à imagem</button>
+ <label>Som ambiente (ficheiro de áudio, opcional)</label><input type="file" accept="audio/*" data-file="somAmbiente">
+ <button class="fantasma" id="tirarSom">Tirar som ambiente</button>
+ <label>Assinatura — texto pequeno</label><input id="assinaturaKicker">
+ <label>Assinatura — título</label><textarea id="assinaturaTitle" rows="2"></textarea>
+ <label>A carta — texto pequeno</label><input id="cartaKicker">
+ <label>A carta — título</label><textarea id="cartaTitle" rows="2"></textarea>
+ <label>A sala — texto pequeno</label><input id="salaKicker">
+ <label>A sala — título</label><textarea id="salaTitle" rows="2"></textarea>
+ <label>A sala — texto</label><textarea id="salaText" rows="3"></textarea>
+ <label>A sala — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="salaImg"><img class="prev" id="prev-salaImg">
+ <label>Bar — texto pequeno</label><input id="barKicker">
+ <label>Bar — título</label><textarea id="barTitle" rows="2"></textarea>
+ <label>Bar — texto</label><textarea id="barText" rows="3"></textarea>
+ <label>Bar — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="barImg"><img class="prev" id="prev-barImg">
+ <label>Final do site — texto pequeno</label><input id="finalKicker">
+ <label>Final do site — título</label><textarea id="finalTitle" rows="2"></textarea>
+ <label>Final do site — imagens de pessoas a passar (ficheiro)</label><input type="file" accept="image/*" id="finalNova">
+ <div id="finalLista"></div>
+ <label>Final do site — imagem de reserva (ficheiro, se apagar as imagens a passar)</label><input type="file" accept="image/*" data-file="finalImg"><img class="prev" id="prev-finalImg">
+ <label>Final do site — vídeo (ficheiro, opcional, só se não houver imagens)</label><input type="file" accept="video/*" data-file="finalVideo">
+ <button class="fantasma" id="tirarFinalVideo">Tirar vídeo do final</button>
+ <label>Reserva — título</label><input id="reservaTitle">
+ <label>Reserva — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="eventoImg"><img class="prev" id="prev-eventoImg">
+ <label>Galeria — adicionar imagem (ficheiro)</label><input type="file" accept="image/*" id="galeriaNova">
+ <div id="galeriaLista"></div>
+</div>
+
+<h2>Contactos e taxa</h2>
+<div class="card">
+ <div class="duplo"><div><label>WhatsApp (número)</label><input id="whatsapp"></div>
+ <div><label>WhatsApp (como aparece)</label><input id="whatsappLabel"></div></div>
+ <div class="duplo"><div><label>Taxa de entrega (MT)</label><input id="taxa" type="number"></div>
+ <div><label>Horário</label><input id="hours"></div></div>
+ <div class="duplo"><div><label>Zona</label><input id="zone"></div>
+ <div><label>Morada</label><input id="address"></div></div>
+</div>
+<button id="guardar">Guardar tudo</button>
+
+<h2>Pratos e preços</h2>
+<div id="pratos"></div>
+<button id="novoPrato">+ Novo prato</button>
+
+<h2>Reservas</h2>
+<div class="card" id="reservas"></div>
+<h2>Pedidos</h2>
+<div class="card" id="pedidos"></div>
+<h2>Clientes</h2>
+<div class="card" id="clientes"></div>
+<h2>Chat</h2>
+<div class="card"><div id="chat"></div>
+<label>Responder como a casa</label><input id="chatResp" placeholder="Escreva a resposta…">
+<button id="chatEnviar">Enviar resposta</button></div>
+
+<div class="aviso" id="aviso"></div>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="img8.js"></script><script src="img9.js"></script><script src="img10.js"></script><script src="img11.js"></script><script src="img12.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
+<script>
+let D=loadDoura();const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function aviso(t){const a=$("aviso");a.textContent=t;a.classList.add("on");setTimeout(()=>a.classList.remove("on"),2400)}
+const campos=["brand","tagline","heroKicker","heroTitle","heroBtn","heroFrase","introKicker","introTitle","introText","assinaturaKicker","assinaturaTitle","cartaKicker","cartaTitle","salaKicker","salaTitle","salaText","barKicker","barTitle","barText","finalKicker","finalTitle","reservaTitle","whatsapp","whatsappLabel","taxa","hours","zone","address"];
+campos.forEach(c=>$(c).value=D[c]??"");
+["logo","heroImg","introImg","salaImg","barImg","eventoImg","finalImg"].forEach(c=>{const p=$("prev-"+c);if(D[c])p.src=D[c];else p.remove()});
+document.querySelectorAll("[data-file]").forEach(inp=>inp.onchange=()=>{
+ const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{D[inp.dataset.file]=r.result;const p=$("prev-"+inp.dataset.file);if(p){p.src=r.result;p.style.display=""}aviso("Ficheiro pronto. Carregue em Guardar tudo.")};
+ r.readAsDataURL(f)});
+$("tirarVideo").onclick=()=>{D.heroVideo="";aviso("Vídeo retirado. Carregue em Guardar tudo.")};
+$("tirarIntroVideo").onclick=()=>{D.introVideo="";aviso("Vídeo retirado, fica a imagem. Carregue em Guardar tudo.")};
+$("tirarFinalVideo").onclick=()=>{D.finalVideo="";aviso("Vídeo do final retirado. Carregue em Guardar tudo.")};
+$("tirarSom").onclick=()=>{D.somAmbiente="";aviso("Som retirado. Carregue em Guardar tudo.")};
+function desenhaFinal(){D.finalImgs=D.finalImgs||[];$("finalLista").innerHTML=D.finalImgs.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"> <button class="perigo" data-del-final="${i}">Apagar</button></div>`).join("")}
+desenhaFinal();
+$("finalNova").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.finalImgs.push(r.result);desenhaFinal();aviso("Imagem no final. Carregue em Guardar tudo.")};r.readAsDataURL(f)};
+$("finalLista").onclick=e=>{const b=e.target.closest("[data-del-final]");if(b){D.finalImgs.splice(+b.dataset.delFinal,1);desenhaFinal()}};
+function desenhaGaleria(){D.galleryLegendas=D.galleryLegendas||[];$("galeriaLista").innerHTML=D.gallery.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"><label>Legenda</label><input value="${esc(D.galleryLegendas[i]||"")}" data-legenda="${i}"> <button class="perigo" data-del-gal="${i}">Apagar</button></div>`).join("");
+ document.querySelectorAll("[data-legenda]").forEach(inp=>inp.oninput=()=>{D.galleryLegendas[+inp.dataset.legenda]=inp.value})}
+desenhaGaleria();
+$("galeriaNova").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.gallery.push(r.result);(D.galleryLegendas=D.galleryLegendas||[]).push("Nova foto");desenhaGaleria();aviso("Imagem na galeria. Carregue em Guardar tudo.")};r.readAsDataURL(f)};
+$("galeriaLista").onclick=e=>{const b=e.target.closest("[data-del-gal]");if(b){D.gallery.splice(+b.dataset.delGal,1);(D.galleryLegendas||[]).splice(+b.dataset.delGal,1);desenhaGaleria()}};
+function recolhePratos(){D.dishes.forEach(d=>{document.querySelectorAll(`[data-id="${d.id}"]`).forEach(inp=>d[inp.dataset.campo]=inp.dataset.campo==="price"?+inp.value:inp.value);
+ const a=document.querySelector(`[data-assinatura="${d.id}"]`);if(a)d.assinatura=a.checked})}
+$("guardar").onclick=()=>{campos.forEach(c=>D[c]=c==="taxa"?+$(c).value:$(c).value);recolhePratos();
+ aviso(saveDoura(D)?"Guardado. O site já mostra as mudanças.":"Sem espaço no navegador — ficheiros muito grandes.");};
+function desenhaPratos(){
+ $("pratos").innerHTML=D.dishes.map(d=>`<div class="card"><div class="prato"><img src="${d.img}" alt="">
+ <div>
+  <label>Nome</label><input value="${esc(d.name)}" data-campo="name" data-id="${d.id}">
+  <label>Categoria</label><input value="${esc(d.cat)}" data-campo="cat" data-id="${d.id}">
+  <label>Descrição</label><textarea rows="2" data-campo="desc" data-id="${d.id}">${esc(d.desc)}</textarea>
+  <label>Preço (MT)</label><input type="number" value="${d.price}" data-campo="price" data-id="${d.id}">
+  <label>Imagem (ficheiro)</label><input type="file" accept="image/*" data-foto="${d.id}">
+  <label class="check"><input type="checkbox" data-assinatura="${d.id}" ${d.assinatura?"checked":""}> Prato de assinatura (cartão grande)</label>
+  <button data-guardar-prato="${d.id}">Guardar prato</button>
+  <button class="perigo" data-apagar-prato="${d.id}">Apagar</button>
+ </div></div></div>`).join("");
+ document.querySelectorAll("[data-foto]").forEach(inp=>inp.onchange=()=>{
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{D.dishes.find(d=>d.id===+inp.dataset.foto).img=r.result;desenhaPratos();aviso("Foto pronta. Carregue em Guardar prato.")};
+  r.readAsDataURL(f)});
+}
+desenhaPratos();
+$("pratos").onclick=e=>{
+ const g=e.target.closest("[data-guardar-prato]"),a=e.target.closest("[data-apagar-prato]");
+ if(g){const id=+g.dataset.guardarPrato,d=D.dishes.find(x=>x.id===id);
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(inp=>d[inp.dataset.campo]=inp.dataset.campo==="price"?+inp.value:inp.value);
+  d.assinatura=document.querySelector(`[data-assinatura="${id}"]`).checked;
+  aviso(saveDoura(D)?"Prato guardado.":"Sem espaço no navegador — foto muito grande.")}
+ if(a){if(confirm("Apagar este prato?")){D.dishes=D.dishes.filter(x=>x.id!==+a.dataset.apagarPrato);saveDoura(D);desenhaPratos();aviso("Prato apagado.")}}
+};
+$("novoPrato").onclick=()=>{const id=Math.max(0,...D.dishes.map(d=>d.id))+1;
+ D.dishes.push({id,cat:"Entradas",name:"Novo prato",desc:"Descrição do prato.",price:500,img:D.heroImg});
+ saveDoura(D);desenhaPratos();aviso("Prato adicionado. Troque a foto e carregue em Guardar prato.");
+ const cards=document.querySelectorAll("#pratos .card");cards[cards.length-1].scrollIntoView({behavior:"smooth"})};
+function lista(chave,vazio,fmt,apagar){
+ const itens=JSON.parse(localStorage.getItem(chave)||"[]");
+ return itens.length?itens.map((x,i)=>`<div class="linha">${fmt(x)}<br><button class="perigo" data-del="${chave}:${i}">${apagar}</button></div>`).join(""):`<p class="sub">${vazio}</p>`;
+}
+function desenhaListas(){
+ const rs=JSON.parse(localStorage.getItem("doura_reservas")||"[]");
+ $("reservas").innerHTML=rs.length?rs.map((r,i)=>`<div class="linha"><b>${esc(r.nome)}</b> · ${esc(r.pessoas)} pessoas · ${esc(r.data)} às ${esc(r.hora)}<br><small>${esc(r.telefone)} ${r.nota?"· "+esc(r.nota):""}</small><label>Estado</label><select data-estado="${i}">${["Nova","Confirmada","Cancelada","Concluída"].map(s=>`<option ${r.estado===s?"selected":""}>${s}</option>`).join("")}</select><br><button class="perigo" data-del="doura_reservas:${i}">Apagar reserva</button></div>`).join(""):`<p class="sub">Ainda sem reservas.</p>`;
+ document.querySelectorAll("[data-estado]").forEach(sel=>sel.onchange=()=>{const l=JSON.parse(localStorage.getItem("doura_reservas")||"[]");l[+sel.dataset.estado].estado=sel.value;localStorage.setItem("doura_reservas",JSON.stringify(l));aviso("Estado guardado: "+sel.value)});
+ $("pedidos").innerHTML=lista("doura_pedidos","Ainda sem pedidos.",p=>`<b>${mt(p.total)}</b><br><small>${(p.itens||[]).map(esc).join("<br>")}</small>`,"Apagar pedido");
+ $("clientes").innerHTML=lista("doura_clientes","Ainda sem clientes.",c=>`<b>${esc(c.nome)}</b><br><small>${esc(c.telefone)}</small>`,"Apagar cliente");
+ const msgs=JSON.parse(localStorage.getItem("doura_chat")||"[]");
+ $("chat").innerHTML=msgs.length?msgs.map(m=>`<div class="linha"><small>${m.de==="eu"?"Cliente":"Casa"}</small><br>${esc(m.texto)}</div>`).join(""):`<p class="sub">Ainda sem mensagens.</p>`;
+}
+desenhaListas();
+document.body.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;
+ const [chave,i]=b.dataset.del.split(":");const itens=JSON.parse(localStorage.getItem(chave)||"[]");
+ itens.splice(+i,1);localStorage.setItem(chave,JSON.stringify(itens));desenhaListas();aviso("Apagado.")});
+$("chatEnviar").onclick=()=>{const v=$("chatResp").value.trim();if(!v)return;
+ const msgs=JSON.parse(localStorage.getItem("doura_chat")||"[]");msgs.push({de:"casa",texto:v});
+ localStorage.setItem("doura_chat",JSON.stringify(msgs));$("chatResp").value="";desenhaListas();aviso("Resposta enviada.")};
+</script>
+<!-- login do admin: regra única dos 10 sites — senha inicial admin123, editável no admin -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#0c0a08;color:#f1e7d3;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit">
+ <form id="loginForm" style="width:100%;max-width:340px">
+  <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">DOURA — admin</p>
+  <h2 style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
+  <p style="font-size:14px;line-height:1.6;opacity:.8">Senha inicial: admin123. Pode mudá-la dentro do admin.</p>
+  <label>Senha</label>
+  <input id="loginPass" type="password" autocomplete="current-password" required style="width:100%;padding:14px;font-size:16px;margin-top:6px;background:transparent;color:#f1e7d3;border:1px solid #f1e7d3">
+  <p id="loginErro" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px"></p>
+  <button type="submit" style="width:100%;background:#c6a15b;color:#171208;border:1px solid #c6a15b;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html" style="font-size:13px;color:#f1e7d3">← ver o site</a></p>
+ </form>
+</div>
+<script>
+(function(){
+ const SK='doura_admin',gate=document.getElementById('loginGate');
+ window.adminSair=function(){sessionStorage.removeItem(SK);location.reload();};
+ // campo editável da senha, no fim do admin
+ const card=document.createElement('div');
+ card.innerHTML='<h2 style="font-size:22px;margin:28px 0 8px">Acesso ao admin</h2><label>Senha do admin</label><input id="novaSenhaAdmin" type="password" autocomplete="new-password" style="width:100%;padding:14px;font-size:16px;margin:6px 0"><button type="button" id="guardarSenhaAdmin" style="padding:13px 22px;cursor:pointer">Guardar senha</button> <button type="button" onclick="adminSair()" style="padding:13px 22px;cursor:pointer">Sair</button><p id="senhaAdminOk" style="font-size:14px;margin-top:8px"></p>';
+ document.body.appendChild(card);
+ document.getElementById('guardarSenhaAdmin').onclick=function(){
+  const v=document.getElementById('novaSenhaAdmin').value.trim();
+  if(v.length<4){document.getElementById('senhaAdminOk').textContent='Senha demasiado curta (mínimo 4).';return}
+  D.adminPass=v; saveDoura(D);
+  document.getElementById('novaSenhaAdmin').value='';
+  document.getElementById('senhaAdminOk').textContent='Senha guardada. Use-a na próxima entrada.';};
+ if(sessionStorage.getItem(SK)==='1'){gate.remove();return}
+ document.body.style.overflow='hidden';
+ document.getElementById('loginForm').onsubmit=function(e){e.preventDefault();
+  if(document.getElementById('loginPass').value===((typeof D!=='undefined'&&D.adminPass)||'admin123')){sessionStorage.setItem(SK,'1');gate.remove();document.body.style.overflow='';}
+  else{document.getElementById('loginErro').textContent='Senha errada. Tente outra vez.';document.getElementById('loginPass').select();}};
+})();
+</script>
+</body></html>
